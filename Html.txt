@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Portfolio — Your Name. Projects, skills, experience and contact information." />
+  <title>Your Name — Portfolio</title>
+  <meta name="theme-color" content="#ffffff" />
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #fbfdff;
+      --text: #0f1720;
+      --muted: #f4f6f8;
+      --accent: #0f6ef7;
+      --accent-2: #0ea5a4;
+      --max-width: 82rem;
+      --pad: 1.25rem;
+      --line: 1.6;
+      --radius: 10px;
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+    html{font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; font-size:16px}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:var(--line);
+      padding: calc(var(--pad) * 0.5);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 calc(var(--pad) / 2);
+    }
+
+    header{
+      background:var(--muted);
+      padding:0.75rem 0;
+      border-radius: var(--radius);
+      margin-bottom:1rem;
+    }
+
+    .header-inner{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .brand{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+    }
+
+    .logo{
+      width:48px;
+      height:48px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:inline-block;
+      color:white;
+      font-weight:700;
+      font-size:1rem;
+      line-height:48px;
+      text-align:center;
+      box-shadow:0 2px 6px rgba(15,16,20,0.06);
+    }
+
+    nav a{
+      color:var(--text);
+      text-decoration:none;
+      margin-left:.5rem;
+      font-weight:500;
+      font-size:.95rem;
+    }
+    nav a:hover{text-decoration:underline}
+
+    main{margin:1rem 0 3rem 0}
+
+    .hero{
+      background:linear-gradient(180deg, rgba(15,110,247,0.04), transparent);
+      padding:1rem;
+      border-radius:calc(var(--radius) - 2px);
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .hero-left{flex:1 1 320px; min-width:220px}
+    .hero-right{flex:0 0 220px; text-align:right}
+    .hero h1{margin:.125rem 0 .25rem 0; font-size:clamp(1.5rem, 2.5vw + .5rem, 2rem)}
+    .hero p.lead{margin:0; color:#334155}
+
+    .meta{font-size:.95rem; color:#475569; margin-top:.5rem}
+    .btn{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      padding:.5rem .75rem;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(15,110,247,0.12);
+    }
+
+    section{margin:1.25rem 0}
+    h2{margin:0 0 .5rem 0; font-size:1.125rem}
+
+    /* Projects grid */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1rem;
+    }
+    .card{
+      background:var(--card);
+      padding:1rem;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.04);
+    }
+    .card h3{margin:.25rem 0 .5rem 0}
+    .card p{margin:0 0 .5rem 0; color:#334155; font-size:.95rem}
+    .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+    .tag{
+      background:rgba(15,110,247,0.08);
+      color:var(--accent);
+      padding:.25rem .5rem;
+      border-radius:999px;
+      font-size:.8rem;
+      font-weight:600;
+    }
+
+    /* Experience timeline */
+    .timeline{display:flex;flex-direction:column;gap:.75rem}
+    .timeline-item{display:flex;gap:1rem;align-items:flex-start}
+    .timeline-left{width:3.5rem;text-align:center;color:#64748b;font-size:.85rem}
+    .timeline-right{flex:1}
+
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem}
+    .skill{background:var(--card);padding:.6rem;border-radius:10px}
+    .skill .label{font-weight:600;margin-bottom:.35rem}
+    .bar{height:8px;background:var(--muted);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
+
+    /* Contact */
+    form{display:grid;gap:.6rem}
+    label{font-size:.9rem;color:#0f1720}
+    input[type="text"], input[type="email"], textarea{
+      width:100%;
+      padding:.55rem;
+      border-radius:8px;
+      border:1px solid rgba(15,23,36,0.06);
+      font-size:1rem;
+      background:white;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+    .muted{color:#475569;font-size:.95rem}
+
+    footer{
+      padding:1rem 0;
+      margin-top:1.5rem;
+      border-top:1px solid rgba(2,6,23,0.04);
+      color:#475569;
+      font-size:.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .skills{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      .hero-right{text-align:left;margin-top:.6rem}
+      .header-inner{flex-direction:column;align-items:flex-start;gap:.5rem}
+      .form-row{grid-template-columns:1fr}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <header aria-label="Site header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">YN</span>
+          <div>
+            <div style="font-weight:700">Your Name</div>
+            <div style="font-size:.9rem;color:#475569">Designer • Developer • Problem solver</div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="about" aria-labelledby="about-heading">
+        <div class="hero-left">
+          <h1 id="about-heading">Hi — I'm Your Name</h1>
+          <p class="lead">I design and build accessible, performant web experiences. I like working on projects that connect people with useful tools.</p>
+          <p class="meta">Location: Your City • Email: <a href="mailto:your-email@example.com">your-email@example.com</a> • Phone: +1234567890</p>
+          <div style="margin-top:.75rem">
+            <a class="btn" href="#projects">View projects</a>
+            <a class="btn secondary" href="#" style="margin-left:.5rem">Download CV</a>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="false">
+          <div style="background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:white; padding:1rem; border-radius:12px; box-shadow:0 6px 18px rgba(15,23,36,0.06)">
+            <div style="font-weight:700">Open to work</div>
+            <div style="font-size:.95rem; margin-top:.25rem">Available for remote or onsite roles — product, frontend, or full-stack.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Selected Projects</h2>
+        <div class="grid" role="list">
+          <article class="card" role="listitem" aria-label="Project A">
+            <h3>Project A — Web App</h3>
+            <p>A short description of Project A: what it does, the problem it solves, and the technologies used.</p>
+            <div class="tags" aria-hidden="true">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Node</span>
+            </div>
+            <div style="margin-top:.6rem">
+              <a class="btn" href="#" aria-label="Open Project A">View</a>
+              <a class="btn secondary" href="#" style="margin-left:.5rem">Source</a>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" aria-label="Project B">
+            <h3>Project B — Design System</h3>
+            <p>Design tokens, a component library, and documentation to help teams ship consistent UI quickly.</p>
+            <div class="tags" aria-hidden="true">
+              <span class="tag">Design</span>
+              <span class="tag">Figma</span>
+              <span class="tag">Accessibility</span>
+            </div>
+            <div style="margin-top:.6rem">
+              <a class="btn" href="#">Demo</a>
+              <a class="btn secondary" href="#" style="margin-left:.5rem">Docs</a>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" aria-label="Project C">
+            <h3>Project C — Automation</h3>
+            <p>Automation tooling to reduce repetitive tasks and improve developer experience at scale.</p>
+            <div class="tags" aria-hidden="true">
+              <span class="tag">Python</span>
+              <span class="tag">CLI</span>
+            </div>
+            <div style="margin-top:.6rem">
+              <a class="btn" href="#">Read</a>
+              <a class="btn secondary" href="#" style="margin-left:.5rem">Repo</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-left">2021–Present</div>
+            <div class="timeline-right">
+              <strong>Senior Frontend Engineer — Company X</strong>
+              <div class="muted">Led frontend initiatives, improved performance, and mentored junior engineers.</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-left">2018–2021</div>
+            <div class="timeline-right">
+              <strong>Frontend Engineer — Company Y</strong>
+              <div class="muted">Built customer-facing dashboards and implemented accessible design patterns.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul>
+          <li><strong>Bachelor's in XYZ</strong>, University Name — Year</li>
+          <li>Relevant coursework: Data Structures, Web Development, UX</li>
+        </ul>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <div class="skills">
+          <div class="skill" aria-label="HTML CSS JavaScript skill">
+            <div class="label">HTML, CSS, JavaScript</div>
+            <div class="bar" aria-hidden="true"><i style="width:92%"></i></div>
+          </div>
+
+          <div class="skill" aria-label="React and frontend frameworks skill">
+            <div class="label">React, TypeScript</div>
+            <div class="bar" aria-hidden="true"><i style="width:88%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label">Design & Accessibility</div>
+            <div class="bar"><i style="width:76%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label">Backend & Automation</div>
+            <div class="bar"><i style="width:70%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="training" aria-labelledby="training-heading">
+        <h2 id="training-heading">Training & Certifications</h2>
+        <ul>
+          <li>Training Program, Institution Name — Year</li>
+          <li>Certificate in Web Accessibility — Year</li>
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p class="muted">Fill the form or email me at <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+
+        <form id="contact-form" aria-label="Contact form">
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required />
+          </div>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <button class="btn" type="submit">Send message</button>
+            <button class="btn secondary" type="reset">Reset</button>
+            <div id="form-status" style="margin-left:.6rem;color:#0f1720"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <div>© <strong>Your Name</strong> — Built with care.</div>
+        <div style="color:#64748b">Last updated: 2026</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple client-side handling: open mail client with pre-filled content.
+    (function(){
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        status.textContent = '';
+
+        const name = encodeURIComponent(document.getElementById('name').value.trim());
+        const email = encodeURIComponent(document.getElementById('email').value.trim());
+        const subject = encodeURIComponent(document.getElementById('subject').value.trim());
+        const message = encodeURIComponent(document.getElementById('message').value.trim());
+
+        if(!name || !email || !subject || !message){
+          status.textContent = 'Please fill all fields.';
+          status.style.color = 'crimson';
+          return;
+        }
+
+        const body = encodeURIComponent(
+          'Name: ' + decodeURIComponent(name) + '\\n' +
+          'Email: ' + decodeURIComponent(email) + '\\n\\n' +
+          decodeURIComponent(message)
+        );
+
+        // Open user's mail client via mailto. This is a simple, commonly used pattern.
+        const mailto = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+        window.location.href = mailto;
+
+        // Give user feedback in case mail client didn't open.
+        setTimeout(() => {
+          status.textContent = 'If your mail client did not open, send an email to your-email@example.com';
+          status.style.color = '#64748b';
+        }, 800);
+      });
+    })();
+  </script>
+</body>
+</html>
